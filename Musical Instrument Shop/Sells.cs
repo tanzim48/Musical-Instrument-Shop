@@ -36,7 +36,7 @@ namespace Musical_Instrument_Shop
             LoadBrands();
         }
 
-        // DISPLAY INSTRUMENTS
+        
         public void populate()
         {
             try
@@ -61,7 +61,7 @@ namespace Musical_Instrument_Shop
             }
         }
 
-        // LOAD BRAND FILTER
+      
         private void LoadBrands()
         {
             try
@@ -103,7 +103,7 @@ namespace Musical_Instrument_Shop
             }
         }
 
-        // FILTER BY BRAND
+        
         public void filter()
         {
             try
@@ -155,7 +155,7 @@ namespace Musical_Instrument_Shop
             filter();
         }
 
-        // SELECT INSTRUMENT
+      
         private void InstrumentDGV_CellClick(
             object sender, DataGridViewCellEventArgs e)
         {
@@ -173,7 +173,6 @@ namespace Musical_Instrument_Shop
             InstQtyTb.Clear();
         }
 
-        // ADD AND SAVE SALE
         private void button1_Click(object sender, EventArgs e)
         {
             if (InstrumentDGV.CurrentRow == null ||
@@ -218,7 +217,7 @@ namespace Musical_Instrument_Shop
                 con.Open();
                 transaction = con.BeginTransaction();
 
-                // UPDATE STOCK
+               
                 string stockQuery = @"
                     UPDATE dbo.InstrumentTbl
                     SET InstQty = InstQty - @Qty
@@ -238,7 +237,7 @@ namespace Musical_Instrument_Shop
                     }
                 }
 
-                // SAVE BILL
+              
                 string billQuery = @"
                     IF COLUMNPROPERTY(
                         OBJECT_ID('dbo.BillTbl'),
@@ -280,7 +279,7 @@ namespace Musical_Instrument_Shop
 
                 transaction.Commit();
 
-                // DISPLAY PURCHASED INSTRUMENT
+               
                 BillDGV.Rows.Add(
                     instId,
                     InstNameTb.Text,
@@ -333,7 +332,7 @@ namespace Musical_Instrument_Shop
             InstrumentDGV_CellClick(sender, e);
         }
 
-        // RESET
+    
         private void button2_Click(object sender, EventArgs e)
         {
             BillDGV.Rows.Clear();
@@ -345,7 +344,7 @@ namespace Musical_Instrument_Shop
             MessageBox.Show("Bill display cleared.");
         }
 
-        // REFRESH
+       
         private void button4_Click(object sender, EventArgs e)
         {
             populate();
@@ -356,7 +355,6 @@ namespace Musical_Instrument_Shop
             InstPriceTb.Clear();
         }
 
-        // BACK
         private void button5_Click(object sender, EventArgs e)
         {
             Form1 login = new Form1();
